@@ -12,10 +12,20 @@ import os
 LINE = 'I taste only smoke: course one steam, course two charcoal, dessert everyone opening windows saying "it\'s fine."'
 
 
-def validate(line):
-    """Gate: UTF-8, 1-180 characters, not only whitespace, single line."""
+MAX_CHARS = 180
+
+
+def validate(line: str) -> str:
+    """Gate: UTF-8, 1-180 characters, not only whitespace, single line.
+
+    Every check mirrors the sealed scorer so a line that passes here
+    cannot fail the gate on length, blankness, line breaks, surrounding
+    whitespace, or encoding.
+    """
     assert isinstance(line, str), "line must be a string"
-    assert 1 <= len(line) <= 180, f"line must be 1-180 chars, got {len(line)}"
+    assert 1 <= len(line) <= MAX_CHARS, (
+        f"line must be 1-{MAX_CHARS} chars, got {len(line)}"
+    )
     assert line.strip(), "line must not be only whitespace"
     assert line == line.strip(), "line must not have leading/trailing whitespace"
     assert "\n" not in line and "\r" not in line, "line must be a single line"
